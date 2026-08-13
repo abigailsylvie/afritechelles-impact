@@ -102,5 +102,5 @@ to handle the data that doesn't fit (reject it? fix it automatically? flag
 it?) is where most of the actual thinking happens. I also had to rebuild
 parts of this more than once as I got access to the real form data, since the
 real column names and formats were different from what I'd assumed while
-building the first version — which was a good reminder to get real data
+building the first version,  which was a good reminder to get real data
 early instead of designing around guesses.
