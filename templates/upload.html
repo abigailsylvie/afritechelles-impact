@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AfriTechElles | Data Pipeline</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            max-width: 480px;
+            margin: 70px auto;
+            color: #2b1a2f;
+            text-align: center;
+        }
+        .logo { width: 110px; margin-bottom: 10px; }
+        h1 { font-size: 22px; margin: 0; color: #7a2f6e; }
+        .subtitle { color: #999; font-size: 13px; margin-bottom: 30px; }
+        form {
+            background: #fdf6fb;
+            border: 1px solid #eeddea;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        input[type="file"] { margin-bottom: 20px; }
+        button {
+            background: #b45cae;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        button:hover { background: #9a4796; }
+        .error { color: #b00020; margin-top: 14px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <img src="/static/logo.png" alt="AfriTechElles" class="logo">
+    <h1>Community Data Pipeline</h1>
+    <p class="subtitle">Upload a member response CSV to process it</p>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="csv_file" accept=".csv" required>
+        <br>
+        <button type="submit">Process File</button>
+    </form>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <nav style="text-align:center; margin-top:40px;">
+    <a href="/" style="margin:0 10px; color:#b45cae; text-decoration:none; font-size:13px;">Upload</a>
+    <a href="/dashboard" style="margin:0 10px; color:#b45cae; text-decoration:none; font-size:13px;">Dashboard</a>
+    <a href="/about" style="margin:0 10px; color:#b45cae; text-decoration:none; font-size:13px;">About</a>
+</nav>
+</body>
+</html>

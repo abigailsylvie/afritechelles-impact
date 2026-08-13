@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | AfriTechElles</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            color: #2b1a2f;
+            text-align: center;
+        }
+        .logo { width: 80px; margin-bottom: 10px; }
+        h1 { font-size: 20px; margin: 0 0 4px; color: #7a2f6e; }
+        .total-number { font-size: 40px; font-weight: bold; color: #7a2f6e; margin: 10px 0 0; }
+        .total-label { color: #999; font-size: 13px; margin-bottom: 4px; }
+        .updated { color: #aaa; font-size: 12px; margin-bottom: 20px; }
+        .chart { max-width: 100%; margin: 20px 0; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+            text-align: left;
+        }
+        th, td {
+            border: 1px solid #eeddea;
+            padding: 10px;
+        }
+        th { background: #fdf6fb; color: #7a2f6e; }
+        tr:nth-child(even) td { background: #fdfafc; }
+        .links { margin-top: 30px; }
+        .links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #b45cae;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .links a:hover { text-decoration: underline; }
+        nav { text-align: center; margin-top: 40px; }
+        nav a { margin: 0 10px; color: #b45cae; text-decoration: none; font-size: 13px; }
+        nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <img src="/static/logo.png" alt="AfriTechElles" class="logo">
+    <h1>Data Summary</h1>
+
+    <p class="total-label">Total members</p>
+    <p class="total-number">{{ total }}</p>
+    {% if last_updated %}
+        <p class="updated">Last updated: {{ last_updated }}</p>
+    {% endif %}
+
+    <img src="/chart.png" alt="Members by status" class="chart">
+
+    <table>
+        <tr><th>Status</th><th>Count</th></tr>
+        {% for status, count in summary %}
+        <tr><td>{{ status if status else "Unspecified" }}</td><td>{{ count }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <div class="links">
+        <a href="/download/report">Download Report (PDF)</a>
+        <a href="/download/rejected">Download Rejected Records (CSV)</a>
+    </div>
+
+    <nav>
+        <a href="/">Upload</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/about">About</a>
+        <a href="/add">Add Member</a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About | AfriTechElles</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            max-width: 640px;
+            margin: 50px auto;
+            color: #2b1a2f;
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .logo { width: 90px; }
+        h1 { font-size: 20px; color: #7a2f6e; margin: 10px 0 4px; }
+        .tagline { color: #999; font-size: 13px; }
+        h2 { font-size: 16px; color: #7a2f6e; margin-top: 30px; }
+        p { line-height: 1.6; font-size: 14px; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #eeddea;
+            padding: 8px;
+            text-align: left;
+            font-size: 13px;
+        }
+        th { background: #fdf6fb; color: #7a2f6e; }
+        nav { text-align: center; margin-top: 40px; }
+        nav a {
+            margin: 0 10px;
+            color: #b45cae;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="/static/logo.png" alt="AfriTechElles" class="logo">
+        <h1>About AfriTechElles</h1>
+        <p class="tagline">Tech it up | Cameroon</p>
+    </div>
+
+    <h2>The Program</h2>
+    <p>
+        AfriTechElles supports women and girls across Cameroon in building careers in
+        technology, through community, mentorship, and hands-on learning. Members join
+        from a range of backgrounds and cities, connecting through shared interest in
+        tech fields from software development to data and design.
+    </p>
+
+    <h2>Why This Data Pipeline</h2>
+    <p>
+        Community sign-up data was scattered and manually managed, making it hard to
+        get a clear, current picture of who the community actually is. This tool
+        consolidates member sign-up responses, cleans and validates the data, and
+        produces an easy-to-read summary  so the team can understand their community
+        at a glance instead of digging through raw spreadsheets.
+    </p>
+
+    <h2>Community Reach by City</h2>
+    <table>
+        <tr><th>City</th><th>Members</th></tr>
+        {% for city, count in city_data %}
+        <tr><td>{{ city if city else "Not specified" }}</td><td>{{ count }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <nav>
+        <a href="/">Upload</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/about">About</a>
+        <a href="/add">Add Member</a>
+    </nav>
+</body>
+</html>

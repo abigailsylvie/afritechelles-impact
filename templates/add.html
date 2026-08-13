@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Member | AfriTechElles</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            max-width: 480px;
+            margin: 60px auto;
+            color: #2b1a2f;
+        }
+        .header { text-align: center; margin-bottom: 20px; }
+        .logo { width: 90px; }
+        h1 { font-size: 20px; color: #7a2f6e; }
+        form {
+            background: #fdf6fb;
+            border: 1px solid #eeddea;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        label { display: block; font-size: 13px; margin: 12px 0 4px; color: #555; }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 20px;
+            background: #b45cae;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover { background: #9a4796; }
+        .errors {
+            background: #fdecea;
+            border: 1px solid #f5c2c0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #b00020;
+        }
+        nav { text-align: center; margin-top: 30px; }
+        nav a { margin: 0 10px; color: #b45cae; text-decoration: none; font-size: 13px; }
+        nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="/static/logo.png" alt="AfriTechElles" class="logo">
+        <h1>Add a Member Manually</h1>
+    </div>
+
+    <form method="POST">
+        <label>Full name</label>
+        <input type="text" name="name" required>
+
+        <label>WhatsApp number</label>
+        <input type="text" name="phone" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>City</label>
+        <input type="text" name="city">
+
+        <label>Education level</label>
+        <input type="text" name="education_level">
+
+        <label>Field of interest</label>
+        <input type="text" name="field_of_interest">
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Etudiante">Etudiante</option>
+            <option value="Professionnelle">Professionnelle</option>
+            <option value="En reconversion">En reconversion</option>
+            <option value="Chercheur d'emploi">Chercheur d'emploi</option>
+            <option value="Freelance">Freelance</option>
+        </select>
+
+        <button type="submit">Add Member</button>
+    </form>
+
+    {% if errors %}
+        <div class="errors">
+            <strong>Could not add this record:</strong>
+            <ul>
+                {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <nav>
+        <a href="/">Upload</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add">Add Member</a>
+        <a href="/about">About</a>
+    </nav>
+</body>
+</html>
